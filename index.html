@@ -1,504 +1,276 @@
-<!doctype html>  
-<html lang="en">  
-<head>  
-  <meta charset="utf-8" />  
-  <meta name="viewport" content="width=device-width,initial-scale=1" />  
-  <title>For You ❤️ — Single-file</title>  
-  
-  <!--  
-    Single-file HTML (CSS + JS inline).  
-    Drop the following assets next to this file in your repo:  
-      - cat1.gif ... cat7.gif  
-      - reddress.jpg  
-      - pic1.jpg, pic2.jpg, pic3.jpg  
-      - love.mp4  
-    Then upload to GitHub and open index.html in browser (or host via GitHub Pages).  
-  -->  
-  
-  <style>  
-    :root{  
-      --card-w: 920px; /* use ~container width on desktop; scales down on small screens */  
-      --pink-1: #ffeef3;  
-      --pink-2: #ffd6e8;  
-      --accent: #ff355e;  
-      --blue: #2f5bfd;  
-      --deep: #4a1c2b;  
-    }  
-  
-    html,body{  
-      height:100%;  
-      margin:0;  
-      font-family: "Poppins", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;  
-      -webkit-font-smoothing:antialiased;  
-      -moz-osx-font-smoothing:grayscale;  
-      background: linear-gradient(180deg,#f9e9ec 0%, #fffafc 50%, #fff 100%);  
-      display:flex;  
-      align-items:center;  
-      justify-content:center;  
-      padding:28px;  
-    }  
-  
-    /* main card style */  
-    .container{  
-      width: min(var(--card-w), 98vw);  
-      background: linear-gradient(180deg,#ffd9e6, #ffd1dc);  
-      border-radius: 22px;  
-      box-shadow: 0 30px 60px rgba(38,14,34,0.12);  
-      padding: 36px;  
-      overflow: hidden;  
-    }  
-  
-    .stage{  
-      display:flex;  
-      align-items:center;  
-      gap:28px;  
-      flex-wrap:wrap;  
-      justify-content:center;  
-    }  
-  
-    .left{  
-      flex: 0 1 380px;  
-      min-width:260px;  
-      text-align:center;  
-    }  
-  
-    /* GIF avatar */  
-    #gif{  
-      width: 138px;  
-      height: 138px;  
-      object-fit:cover;  
-      border-radius:24px;  
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);  
-      border: 6px solid rgba(255,255,255,0.55);  
-      background: white;  
-      display:block;  
-      margin: 0 auto 12px auto;  
-    }  
-  
-    .title{  
-      font-size:32px;  
-      color:var(--deep);  
-      margin:6px 0 6px 0;  
-      font-weight:700;  
-    }  
-  
-    .subtitle{  
-      color: #6b3445;  
-      font-size:14px;  
-      margin:0 0 18px 0;  
-    }  
-  
-    /* Buttons group */  
-    .controls{  
-      display:flex;  
-      gap:14px;  
-      justify-content:center;  
-      margin-top:10px;  
-      position:relative;  
-      height:56px; /* reserve area so moving NO doesn't break layout */  
-    }  
-  
-    .btn{  
-      padding:14px 34px;  
-      border-radius:999px;  
-      border:none;  
-      cursor:pointer;  
-      font-weight:700;  
-      font-size:16px;  
-      box-shadow: 0 8px 18px rgba(0,0,0,0.12);  
-      transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .18s;  
-      user-select:none;  
-    }  
-  
-    .btn:active{ transform: translateY(2px) scale(.995); }  
-  
-    .yes{  
-      background: linear-gradient(180deg,var(--accent), #ff153f);  
-      color:white;  
-      color: #fff;  
-      letter-spacing: .06em;  
-      min-width:140px;  
-      display:inline-block;  
-    }  
-  
-    .no{  
-      background: linear-gradient(180deg,var(--blue), #2147e8);  
-      color:white;  
-      min-width:120px;  
-      position:absolute;  
-      right: calc(50% - 60px); /* center-ish */  
-      top:0;  
-    }  
-  
-    /* right column: gift/collage/video */  
-    .right{  
-      flex: 0 1 440px;  
-      min-width:260px;  
-      display:flex;  
-      flex-direction:column;  
-      align-items:center;  
-      gap:12px;  
-    }  
-  
-    .gift-img{  
-      width: 360px;  
-      max-width:92%;  
-      border-radius:14px;  
-      box-shadow: 0 18px 40px rgba(0,0,0,0.14);  
-      object-fit:cover;  
-      border: 6px solid rgba(255,255,255,0.6);  
-      background: #fff;  
-    }  
-  
-    .grid{  
-      width:100%;  
-      display:grid;  
-      grid-template-columns: repeat(2,1fr);  
-      gap:12px;  
-      padding: 6px;  
-    }  
-    .grid img{  
-      width:100%;  
-      height: 160px;  
-      object-fit:cover;  
-      border-radius:12px;  
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);  
-    }  
-  
-    .hidden{ display:none !important; }  
-  
-    .small-note{  
-      color:#5d2b3a;  
-      font-size:13px;  
-      margin-bottom:6px;  
-    }  
-  
-    /* final video area */  
-    .video-wrap{  
-      width:100%;  
-      position:relative;  
-      border-radius:14px;  
-      overflow:hidden;  
-      box-shadow: 0 25px 60px rgba(0,0,0,0.14);  
-      border: 6px solid rgba(255,255,255,0.5);  
-      background: #000;  
-    }  
-    video{  
-      width:100%;  
-      display:block;  
-    }  
-  
-    /* Floating 3D hearts container overlays video */  
-    #hearts {  
-      pointer-events:none;  
-      position:absolute;  
-      inset:0;  
-      overflow:hidden;  
-      z-index:40;  
-    }  
-  
-    /* 3D-ish heart style built from rotated square + circles; looks more "3D" with shadows */  
-    .heart {  
-      position:absolute;  
-      width: 34px;  
-      height: 34px;  
-      transform: rotate(45deg);  
-      background: linear-gradient(145deg,#ff4d75,#ff1b4b);  
-      box-shadow: 0 10px 22px rgba(255,27,75,0.25), 0 2px 6px rgba(0,0,0,0.25), inset -6px -8px 18px rgba(255,255,255,0.12);  
-      border-radius:6px;  
-      will-change: transform, opacity;  
-    }  
-    .heart::before,  
-    .heart::after{  
-      content:"";  
-      position:absolute;  
-      width:34px;  
-      height:34px;  
-      background: inherit;  
-      border-radius:50%;  
-      top:-17px;  
-      left:0;  
-      transform: translateX(0);  
-    }  
-    .heart::after{ left:-17px; top:0; }  
-  
-    /* heart float animation: moving up, rotate a bit and fade out */  
-    @keyframes floatUp {  
-      0%   { transform: translate3d(0,0,0) rotate(45deg) scale(.9); opacity:0; filter: blur(.2px); }  
-      8%   { opacity:1; }  
-      50%  { transform: translate3d(var(--x), -40vh, 0) rotate(25deg) scale(1.08); }  
-      100% { transform: translate3d(calc(var(--x) + 12px), -120vh, 0) rotate(-10deg) scale(.92); opacity:0; filter: blur(0.5px); }  
-    }  
-  
-    /* responsive scaling */  
-    @media (max-width:900px){  
-      .stage{ gap:16px; }  
-      .left { order:2; }  
-      .right { order:1; }  
-      .gift-img{ width: 320px; }  
-      .grid img{ height:120px; }  
-    }  
-    @media (max-width:420px){  
-      .container{ padding:18px; border-radius:16px; }  
-      .gift-img{ width: 100%; }  
-      .grid img{ height:100px; }  
-      .title{ font-size:24px; }  
-      .btn{ padding:12px 18px; font-size:14px;}  
-      .heart{ width:24px; height:24px; }  
-      .heart::before, .heart::after{ width:24px; height:24px; top:-12px; left:0; }  
-    }  
-  
-  </style>  
-</head>  
-<body>  
-  
-  <main class="container" role="main" aria-labelledby="pageTitle">  
-    <h1 id="pageTitle" class="small-note" style="text-align:center; margin:0 0 12px 0; font-weight:700; font-size:18px;">  
-      So actually created a website for her 💌  
-    </h1>  
-  
-    <section class="stage">  
-      <!-- left column: gif + prompt + action -->  
-      <div class="left" aria-hidden="false">  
-        <img id="gif" alt="cute gif avatar" src="cat1.gif" />  
-        <div class="title" id="title">Will you be mine 🥺?</div>  
-        <div class="subtitle" id="subtitle">Life is an incredible journey — I want to spend every single second of it with you.</div>  
-  
-        <div class="controls" aria-hidden="false">  
-          <button class="btn yes" id="yesBtn" title="Yes — choose me">YES</button>  
-          <button class="btn no" id="noBtn" title="No — try to click me">NO</button>  
-        </div>  
-      </div>  
-  
-      <!-- right column: gift / collage / final video (will toggle) -->  
-      <div class="right" aria-live="polite">  
-  
-        <!-- GIFT (RED DRESS) -->  
-        <div id="gift" class="gift-stage hidden" role="region" aria-label="Gift">  
-          <h2 style="margin:6px 0 8px 0; color:var(--deep);">Something for You 👗</h2>  
-          <img class="gift-img" id="reddress" src="reddress.jpg" alt="Red dress gift" />  
-          <p style="margin:10px 0 14px 0; color:#5b2a3a;">I imagined you in this—absolutely stunning.</p>  
-          <button class="btn yes" id="toCollage">Next</button>  
-        </div>  
-  
-        <!-- COLLAGE (only pic1..pic3) -->  
-        <div id="collage" class="hidden" role="region" aria-label="Photo collage">  
-          <h2 style="margin:6px 0 8px 0; color:var(--deep);">Look at us 🥹</h2>  
-          <div class="grid" aria-hidden="false">  
-            <img src="pic1.jpg" alt="pic 1" />  
-            <img src="pic2.jpg" alt="pic 2" />  
-            <img src="pic3.jpg" alt="pic 3" />  
-            <!-- blank cell for balance -->  
-            <div style="background:transparent;border-radius:12px;"></div>  
-          </div>  
-          <p style="color:#5b2a3a; margin:10px 0 14px;">These are my favorite moments with you.</p>  
-          <button class="btn yes" id="toVideo">Finally ❤️</button>  
-        </div>  
-  
-        <!-- FINAL: video with floating hearts -->  
-        <div id="final" class="hidden" role="region" aria-label="Final video">  
-          <h2 style="margin:6px 0 12px 0; color:var(--deep);">Happy moments — play</h2>  
-          <div class="video-wrap" aria-hidden="false">  
-            <!-- muted is set so autoplay is allowed on most browsers; user can unmute in controls -->  
-            <video id="loveVideo" controls autoplay muted playsinline loop preload="auto">  
-              <source src="love.mp4" type="video/mp4">  
-              Your browser does not support embedded videos.  
-            </video>  
-            <div id="hearts" aria-hidden="true"></div>  
-          </div>  
-          <p style="color:#5b2a3a; margin-top:10px;">I love you forever ❤️</p>  
-        </div>  
-  
-      </div>  
-    </section>  
-  </main>  
-  
-  <script>  
-    /*  
-      Single-file JS controlling:  
-        - NO button playful behavior + advance cat gifs (cat1..cat7)  
-        - YES button -> show gift (reddress) -> collage (pic1..pic3) -> final video  
-        - Final video autoplays (muted) and spawn 3D floating hearts over it  
-    */  
-  
-    (function () {  
-      const gifs = [  
-        "cat1.gif",  
-        "cat2.gif",  
-        "cat3.gif",  
-        "cat4.gif",  
-        "cat5.gif",  
-        "cat6.gif",  
-        "cat7.gif"  
-      ];  
-  
-      const titles = [  
-        "Will you be mine 🥺?",  
-        "Think again 😭",  
-        "Are you sure 😡?",  
-        "Really?? 😠",  
-        "Last chance 😤",  
-        "Pleaseee 🥹",  
-        "Okay you win 😭❤️"  
-      ];  
-  
-      let noClicks = 0;  
-      const gifEl = document.getElementById("gif");  
-      const titleEl = document.getElementById("title");  
-      const subtitleEl = document.getElementById("subtitle");  
-      const yesBtn = document.getElementById("yesBtn");  
-      const noBtn = document.getElementById("noBtn");  
-  
-      const giftStage = document.getElementById("gift");  
-      const collageStage = document.getElementById("collage");  
-      const finalStage = document.getElementById("final");  
-      const toCollage = document.getElementById("toCollage");  
-      const toVideo = document.getElementById("toVideo");  
-      const heartsContainer = document.getElementById("hearts");  
-      const loveVideo = document.getElementById("loveVideo");  
-  
-      // place NO button at a new random position within the controls container  
-      function moveNoButtonRandomly() {  
-        const controls = noBtn.parentElement;  
-        // compute available area (controls width / height) minus button size  
-        const rect = controls.getBoundingClientRect();  
-        const btnRect = noBtn.getBoundingClientRect();  
-        const padding = 8;  
-  
-        // available ranges  
-        const maxX = Math.max(0, rect.width - btnRect.width - padding*2);  
-        const maxY = Math.max(0, rect.height - btnRect.height - padding*2);  
-  
-        const randX = Math.round(Math.random() * maxX);  
-        const randY = Math.round(Math.random() * maxY);  
-  
-        noBtn.style.position = "absolute";  
-        noBtn.style.left = (randX + padding) + "px";  
-        noBtn.style.top = (randY + padding) + "px";  
-      }  
-  
-      // when user repeatedly clicks NO, swap GIF and update messaging and yes scale  
-      noBtn.addEventListener("click", function (e) {  
-        noClicks++;  
-        if (noClicks < gifs.length) {  
-          // update gif & title  
-          gifEl.src = gifs[noClicks];  
-          titleEl.textContent = titles[noClicks];  
-  
-          // animate YES button growing slightly each time (cute)  
-          const scale = 1 + Math.min(1.4, 0.20 * noClicks);  
-          yesBtn.style.transform = "scale(" + scale + ")";  
-  
-          // nudge / move the NO button away  
-          moveNoButtonRandomly();  
-  
-          // small playful shake on gif  
-          gifEl.animate([  
-            { transform: "translateY(0px) rotate(0deg)" },  
-            { transform: "translateY(-8px) rotate(-6deg)" },  
-            { transform: "translateY(0px) rotate(0deg)" }  
-          ], { duration: 420, easing: "cubic-bezier(.2,.9,.3,1)" });  
-        } else {  
-          // final state - hide NO button and keep the final gif/title  
-          noBtn.classList.add("hidden");  
-          titleEl.textContent = titles[titles.length - 1];  
-          gifEl.src = gifs[gifs.length - 1];  
-          yesBtn.style.transform = "scale(1.6)";  
-        }  
-      });  
-  
-      // YES -> show gift (reddress)  
-      yesBtn.addEventListener("click", function (e) {  
-        // hide main left prompt area (visual: hide the entire container left column)  
-        document.querySelector('.left').classList.add('hidden');  
-        // show gift  
-        giftStage.classList.remove('hidden');  
-  
-        // reset NO position for future reuse (if user restarts)  
-        noBtn.style.left = '';  
-        noBtn.style.top = '';  
-      });  
-  
-      // Next -> collage  
-      toCollage.addEventListener("click", function () {  
-        giftStage.classList.add("hidden");  
-        collageStage.classList.remove("hidden");  
-      });  
-  
-      // Collage -> final video  
-      toVideo.addEventListener("click", function () {  
-        collageStage.classList.add("hidden");  
-        finalStage.classList.remove("hidden");  
-  
-        // ensure video tries to play (muted allows autoplay on many browsers)  
-        setTimeout(() => {  
-          if (loveVideo && typeof loveVideo.play === "function") {  
-            loveVideo.play().catch(()=>{/*playback blocked*/});  
-          }  
-        }, 120);  
-  
-        // start spawning hearts  
-        startSpawningHearts();  
-      });  
-  
-      /* ----------------------------  
-         Hearts spawning logic  
-         Creates hearts with slightly random size, x-offset, duration and animation delay.  
-         Each heart uses CSS keyframes floatUp by setting a custom --x variable for horizontal drift.  
-         ---------------------------- */  
-      let heartInterval = null;  
-      function startSpawningHearts() {  
-        if (heartInterval) return;  
-        heartInterval = setInterval(spawnHeart, 280);  
-      }  
-      function spawnHeart() {  
-        const h = document.createElement("div");  
-        h.className = "heart";  
-  
-        // random horizontal offset: center around 0 with a spread  
-        const randLeft = Math.random() * 100; // percent  
-        h.style.left = randLeft + "%";  
-  
-        // horizontal drift variable passed to keyframes (used in translate3d)  
-        // give small random offset so hearts don't move perfectly vertical  
-        const driftX = (Math.random() * 60 - 30) + "px";  
-        h.style.setProperty('--x', driftX);  
-  
-        // randomize size for depth  
-        const size = 20 + Math.floor(Math.random() * 36); // 20..55  
-        h.style.width = size + "px";  
-        h.style.height = size + "px";  
-        // adjust pseudo circles inside (they inherit via CSS but keep proportional)  
-        h.style.setProperty('border-radius', Math.max(6, size/6) + "px");  
-  
-        // random animation duration  
-        const dur = 4 + Math.random() * 4; // 4..8s  
-        h.style.animation = `floatUp ${dur}s linear forwards`;  
-        h.style.opacity = "0";  
-  
-        // small scale to make "3D pop"  
-        const scale = 0.9 + Math.random() * 0.6;  
-        h.style.transform = `rotate(45deg) scale(${scale})`;  
-  
-        // append and remove after animation finishes  
-        heartsContainer.appendChild(h);  
-        // cleanup after duration + small buffer  
-        setTimeout(() => {  
-          h.remove();  
-        }, (dur * 1000) + 600);  
-      }  
-  
-      /* Optionally: if user reloads or wants to restart, we keep the code simple.  
-         (You can add a "Restart" button later if you want.) */  
-  
-      // Accessibility nicety: make NO button dodge when hovered too (extra playful)  
-      noBtn.addEventListener("mouseover", function () {  
-        // small chance to jump away on hover too  
-        if (Math.random() > 0.35) moveNoButtonRandomly();  
-      });  
-  
-      // End IIFE  
-    })();  
-  </script>  
-</body>  
-</html>  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffe4ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Georgia", serif;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  background: #ffd1dc;
+  width: 92%;
+  max-width: 420px;
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+.screen.active { display: block; }
+
+img.icon {
+  width: 110px;
+  margin-bottom: 12px;
+}
+
+h1, h2 {
+  margin: 10px 0;
+  font-weight: normal;
+}
+
+p {
+  font-size: 14px;
+  color: #444;
+}
+
+.btns {
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.red { background: red; color: #fff; }
+.blue { background: royalblue; color: #fff; }
+.big { font-size: 22px; padding: 18px 40px; }
+
+.options button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  background: #fff;
+}
+
+.remark {
+  font-size: 13px;
+  margin-top: 10px;
+  color: #b30059;
+}
+
+.gifts {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gift {
+  flex: 1;
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  cursor: pointer;
+}
+
+video {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -20px;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: rise 6s infinite;
+}
+
+.hearts span::before,
+.hearts span::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+.hearts span::before { top: -10px; }
+.hearts span::after { left: -10px; }
+
+@keyframes rise {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="screen active">
+  <img class="icon" src="bear1.gif">
+  <h1>Will you be mine 🥺?</h1>
+  <p>Life is an incredible journey, and I want to spend every single second of it with you.</p>
+  <div class="btns">
+    <button class="red" onclick="go(1)">YES</button>
+    <button class="blue" onclick="go(2)">NO</button>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="screen">
+  <img class="icon" src="bear2.gif">
+  <h1>Think again 😭</h1>
+  <p>Same question, same heart.</p>
+  <div class="btns">
+    <button class="red" onclick="go(1)">YES</button>
+    <button class="blue" onclick="go(3)">NO</button>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen">
+  <img class="icon" src="bear3.gif">
+  <h1>Are you sure 😡?</h1>
+  <p>Last warning 😤</p>
+  <div class="btns">
+    <button class="red big" onclick="go(4)">YES</button>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen">
+  <img class="icon" src="cat.gif">
+  <h1>See this 🥺</h1>
+  <button class="red big" onclick="go(5)">YES</button>
+</div>
+
+<!-- 5 -->
+<div class="screen">
+  <img class="icon" src="bear1.gif">
+  <h1>Happy Valentine Day Baby! 💍</h1>
+  <p>You are my home, my peace, my forever.</p>
+  <button class="red" onclick="go(6)">SEE MY GIFTS →</button>
+</div>
+
+<!-- 6 -->
+<div class="screen">
+  <h2>Something for You</h2>
+  <div class="gifts">
+    <div class="gift" onclick="go(7)">Gift 1</div>
+    <div class="gift" onclick="go(8)">Gift 2</div>
+    <div class="gift" onclick="go(11)">Gift 3</div>
+  </div>
+</div>
+
+<!-- QUIZ 1 -->
+<div class="screen">
+  <h2>Quiz for you 😚</h2>
+  <p>Where do I plan to spend the rest of my life?</p>
+  <div class="options">
+    <button onclick="wrong(this)">Paris</button>
+    <button onclick="go(8)">In Your Heart</button>
+    <button onclick="wrong(this)">On Mars</button>
+  </div>
+  <div class="remark"></div>
+</div>
+
+<!-- QUIZ 2 -->
+<div class="screen">
+  <h2>Quiz for you 😚</h2>
+  <p>What fights a lot in this relationship?</p>
+  <div class="options">
+    <button onclick="wrong(this)">Always You</button>
+    <button onclick="go(9)">Ego</button>
+    <button onclick="wrong(this)">Me</button>
+  </div>
+  <div class="remark"></div>
+</div>
+
+<!-- QUIZ 3 -->
+<div class="screen">
+  <h2>Quiz for you 😚</h2>
+  <p>Who is the absolute boss here?</p>
+  <div class="options">
+    <button onclick="go(10)">Obviously You</button>
+    <button onclick="wrong(this)">Me</button>
+    <button onclick="wrong(this)">My Mom</button>
+  </div>
+  <div class="remark"></div>
+</div>
+
+<!-- QUIZ PASS -->
+<div class="screen">
+  <h2>Yay! You passed 🥹💞</h2>
+  <button class="red" onclick="go(6)">← BACK</button>
+</div>
+
+<!-- GIFT 3 VIDEO -->
+<div class="screen">
+  <h2>You are my forever ❤️</h2>
+  <video autoplay controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <button class="red" onclick="go(12)">Next</button>
+</div>
+
+<!-- PHOTOS -->
+<div class="screen">
+  <h2>Look at this cutie 😭</h2>
+  <img src="photo1.jpg" width="100%">
+  <button class="red" onclick="go(13)">Next</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen">
+  <h1>You are my forever 👁️❤️</h1>
+  <p>I love you more than words can say.</p>
+  <div class="hearts"></div>
+</div>
+
+<script>
+const screens = document.querySelectorAll(".screen");
+
+function go(i) {
+  screens.forEach(s => s.classList.remove("active"));
+  screens[i].classList.add("active");
+  if (i === 13) hearts();
+}
+
+function wrong(btn) {
+  btn.parentElement.nextElementSibling.innerText =
+    "Aww nahi jaan 🥺 thoda aur socho ❤️";
+}
+
+function hearts() {
+  const box = document.querySelector(".hearts");
+  for (let i = 0; i < 80; i++) {
+    let h = document.createElement("span");
+    h.style.left = Math.random() * 100 + "%";
+    h.style.animationDelay = Math.random() * 5 + "s";
+    box.appendChild(h);
+  }
+}
+</script>
+
+</body>
+</html>
